@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>60 שניות לפני למידה | ITC</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0D9488;--pink:#BE185D;--blue:#0077B6;--dark:#1B2D3E;--gray:#64748B;--bg:#F8FDFC;--card:#fff;--green:#16A34A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;overflow-x:hidden;font-family:'Heebo',sans-serif;background:var(--bg);color:var(--dark)}
+.app{max-width:480px;margin:0 auto;padding:24px 20px 100px;min-height:100vh;display:flex;flex-direction:column}
+.screen{display:none;flex-direction:column;flex:1}.screen.active{display:flex}
+.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:fadeIn .6s ease}
+.w-icon{width:96px;height:96px;border-radius:26px;background:linear-gradient(135deg,var(--teal),#0F766E);display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:24px;box-shadow:0 12px 36px rgba(13,148,136,0.25);animation:fl 3s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.welcome h1{font-size:30px;font-weight:800;margin-bottom:10px;line-height:1.3}
+.welcome h1 span{color:var(--teal)}
+.welcome p{font-size:16px;color:var(--gray);line-height:1.7;max-width:360px;margin-bottom:32px}
+.start-btn{background:linear-gradient(135deg,var(--teal),#0F766E);color:#fff;border:none;padding:16px 44px;border-radius:14px;font-size:19px;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(13,148,136,0.3);-webkit-tap-highlight-color:transparent}
+.start-btn:active{transform:scale(.96)}
+.w-note{margin-top:16px;font-size:13px;color:var(--gray)}
+.step-s{flex:1;display:flex;flex-direction:column;animation:sIn .5s ease}
+@keyframes sIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.prog-w{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.prog-bar{flex:1;height:5px;background:#E2E8F0;border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:3px;transition:width .6s ease}
+.prog-lbl{font-size:14px;font-weight:600;color:var(--teal);white-space:nowrap}
+.step-c{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.step-em{font-size:60px;margin-bottom:18px;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.step-t{font-size:24px;font-weight:800;margin-bottom:10px}
+.step-d{font-size:16px;color:var(--gray);line-height:1.7;max-width:380px;margin-bottom:24px}
+.breath{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(13,148,136,0.12),rgba(13,148,136,0.04));border:3px solid rgba(13,148,136,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:17px;font-weight:700;color:var(--teal)}
+.breath.inh{animation:bIn 4s ease-in-out}
+.breath.exh{animation:bOut 6s ease-in-out}
+@keyframes bIn{from{transform:scale(.85);opacity:.7}to{transform:scale(1.15);opacity:1}}
+@keyframes bOut{from{transform:scale(1.15);opacity:1}to{transform:scale(.85);opacity:.7}}
+.inst{background:var(--card);border-radius:14px;padding:16px 20px;box-shadow:0 2px 10px rgba(0,0,0,0.04);margin-bottom:24px;text-align:right;width:100%}
+.inst p{font-size:15px;line-height:1.7;color:#4a6275}
+.inst strong{color:var(--dark)}
+.next-btn{background:var(--teal);color:#fff;border:none;padding:14px 36px;border-radius:13px;font-size:17px;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;margin-top:auto;align-self:center;-webkit-tap-highlight-color:transparent}
+.next-btn:active{transform:scale(.96)}
+.next-btn.pk{background:var(--pink)}
+.next-btn.bl{background:var(--blue)}
+.next-btn:disabled{opacity:.5}
+.slist{display:flex;flex-direction:column;gap:8px;width:100%;margin-bottom:20px}
+.sitem{display:flex;align-items:center;gap:10px;background:var(--card);padding:12px 16px;border-radius:11px;box-shadow:0 2px 6px rgba(0,0,0,0.03);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .3s}
+.sitem.done{background:#F0FDF9;border:1.5px solid rgba(13,148,136,0.2)}
+.schk{width:26px;height:26px;border-radius:7px;border:2.5px solid #CBD5E1;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:transparent;transition:all .3s}
+.sitem.done .schk{background:var(--teal);border-color:var(--teal);color:#fff}
+.stxt{font-size:14px;color:#4a6275;text-align:right;flex:1}
+.ginp{width:100%;padding:14px 18px;border:2px solid #E2E8F0;border-radius:12px;font-size:16px;font-family:'Heebo',sans-serif;color:var(--dark);text-align:right;direction:rtl;background:var(--card);margin-bottom:8px}
+.ginp:focus{outline:none;border-color:var(--pink)}
+.ginp::placeholder{color:#94A3B8}
+.ghint{font-size:12px;color:var(--gray);margin-bottom:20px}
+.complete{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:fadeIn .6s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.c-badge{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--green),#15803D);display:flex;align-items:center;justify-content:center;font-size:42px;margin-bottom:20px;box-shadow:0 12px 36px rgba(22,163,74,0.25);animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+.complete h2{font-size:26px;font-weight:800;margin-bottom:10px}
+.complete>p{font-size:16px;color:var(--gray);line-height:1.7;max-width:360px}
+.c-goal{font-size:17px;font-weight:700;color:var(--teal);margin:8px 0 16px}
+.anchor{background:linear-gradient(135deg,var(--dark),#1E3A4F);border-radius:14px;padding:22px 24px;margin:20px 0;position:relative;overflow:hidden}
+.anchor::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 25% 50%,rgba(13,148,136,0.12) 0%,transparent 55%)}
+.anchor p{position:relative;color:#fff;font-size:18px;font-weight:700;line-height:1.6}
+.anchor .hl{color:#2DD4BF}
+.c-acts{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.c-btn{background:var(--card);border:1.5px solid #E2E8F0;padding:10px 20px;border-radius:11px;font-size:14px;font-weight:600;font-family:'Heebo',sans-serif;color:var(--dark);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-btn:active{transform:scale(.96)}
+.footer{text-align:center;margin-top:24px;font-size:12px;color:var(--gray)}
+.footer a{color:var(--teal);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="screen active" id="s0"><div class="welcome">
+    <div class="w-icon">⏱️</div>
+    <h1>60 שניות<br><span>לפני שיושבים ללמוד</span></h1>
+    <p>פרוטוקול הכנה קצר שמכין את הגוף והראש ללמידה. כמו חימום לפני אימון — רק עבור המוח.</p>
+    <button class="start-btn" onclick="go(1)">יאללה, מתחילים ◀</button>
+    <div class="w-note">5 שלבים · 60 שניות · מוכנים ללמוד</div>
+  </div></div>
+
+  <div class="screen" id="s1"><div class="step-s">
+    <div class="prog-w"><div class="prog-bar"><div class="prog-fill" style="width:20%"></div></div><div class="prog-lbl">1 / 5</div></div>
+    <div class="step-c">
+      <div class="step-em">🌬️</div><div class="step-t">3 נשימות עמוקות</div>
+      <div class="step-d">הנשיפה הארוכה מפעילה את מערכת ההרגעה הטבעית. עקבו אחרי העיגול.</div>
+      <div class="breath" id="bCircle">שאפו...</div>
+      <div class="inst"><p><strong>שאפו 4 שניות</strong> דרך האף. <strong>נשפו 6 שניות</strong> דרך הפה. חזרו 3 פעמים.</p></div>
+      <button class="next-btn" id="bBtn" onclick="go(2)" disabled>המתינו...</button>
+    </div>
+  </div></div>
+
+  <div class="screen" id="s2"><div class="step-s">
+    <div class="prog-w"><div class="prog-bar"><div class="prog-fill" style="width:40%"></div></div><div class="prog-lbl">2 / 5</div></div>
+    <div class="step-c">
+      <div class="step-em">🙆</div><div class="step-t">מתיחה קצרה</div>
+      <div class="step-d">שחררו מתח מצטבר. לחצו על כל מתיחה כשסיימתם:</div>
+      <div class="slist">
+        <div class="sitem" onclick="this.classList.toggle('done')"><div class="schk">✓</div><div class="stxt">סובבו את הראש לאט — ימינה ושמאלה</div></div>
+        <div class="sitem" onclick="this.classList.toggle('done')"><div class="schk">✓</div><div class="stxt">הרימו כתפיים לאוזניים ← שחררו בבת אחת</div></div>
+        <div class="sitem" onclick="this.classList.toggle('done')"><div class="schk">✓</div><div class="stxt">שלבו אצבעות, מתחו ידיים למעלה ← נשפו</div></div>
+      </div>
+      <button class="next-btn pk" onclick="go(3)">◀ הלאה</button>
+    </div>
+  </div></div>
+
+  <div class="screen" id="s3"><div class="step-s">
+    <div class="prog-w"><div class="prog-bar"><div class="prog-fill" style="width:60%"></div></div><div class="prog-lbl">3 / 5</div></div>
+    <div class="step-c">
+      <div class="step-em">💧</div><div class="step-t">לגימת מים</div>
+      <div class="step-d">המוח צריך מים כדי לתפקד. דהידרציה פוגעת בריכוז עוד לפני שמרגישים צמא.</div>
+      <div class="inst"><p>קחו <strong>לגימה גדולה של מים</strong>. אם אין לכם כוס — קומו להביא עכשיו. זה חלק מההכנה.</p></div>
+      <button class="next-btn bl" onclick="go(4)">שתיתי 💧 ◀ הלאה</button>
+    </div>
+  </div></div>
+
+  <div class="screen" id="s4"><div class="step-s">
+    <div class="prog-w"><div class="prog-bar"><div class="prog-fill" style="width:80%"></div></div><div class="prog-lbl">4 / 5</div></div>
+    <div class="step-c">
+      <div class="step-em">🎯</div><div class="step-t">מטרה ספציפית</div>
+      <div class="step-d">לא "ללמוד לבחינה" — אלא משהו מדיד ומוגבל בזמן.</div>
+      <input type="text" class="ginp" id="goalInput" placeholder='לדוגמה: "לסיים פרק 3 עד 17:00"'>
+      <div class="ghint">הגדירו מה תעשו ועד מתי.</div>
+      <div class="inst"><p><strong>טיפ:</strong> תעדפו למידה פעילה (שאלות, הסברים בקול) על קריאה פסיבית.</p></div>
+      <button class="next-btn pk" onclick="go(5)">◀ קבעתי מטרה</button>
+    </div>
+  </div></div>
+
+  <div class="screen" id="s5"><div class="step-s">
+    <div class="prog-w"><div class="prog-bar"><div class="prog-fill" style="width:95%"></div></div><div class="prog-lbl">5 / 5</div></div>
+    <div class="step-c">
+      <div class="step-em">🔕</div><div class="step-t">סביבה נקייה</div>
+      <div class="step-d">הסירו גירויים. המוח לא יכול להתרכז כשהוא מופצץ בהתראות.</div>
+      <div class="slist">
+        <div class="sitem" onclick="this.classList.toggle('done')"><div class="schk">✓</div><div class="stxt">כיביתי התראות — חוץ מפיקוד העורף</div></div>
+        <div class="sitem" onclick="this.classList.toggle('done')"><div class="schk">✓</div><div class="stxt">הטלפון הפוך או במגירה</div></div>
+        <div class="sitem" onclick="this.classList.toggle('done')"><div class="schk">✓</div><div class="stxt">דף "דאגות ממתינות" ליד</div></div>
+      </div>
+      <button class="next-btn" style="background:var(--green)" onclick="go(6)">✓ אני מוכן/ה ללמוד</button>
+    </div>
+  </div></div>
+
+  <div class="screen" id="s6"><div class="complete">
+    <div class="c-badge">✓</div>
+    <h2>מוכנים ללמוד! 🎓</h2>
+    <p>סיימתם את ההכנה. הגוף רגוע, הראש ממוקד, והמטרה ברורה.</p>
+    <div class="c-goal" id="goalDisp"></div>
+    <div class="anchor"><p>"עכשיו אני <span class="hl">לומד/ת</span> למשך <span class="hl">25 דקות</span>.<br>אחרי זה — הפסקה של 5."</p></div>
+    <p style="font-size:13px;color:var(--gray);margin-top:10px">עלתה מחשבה מטרידה? כתבו אותה בדף הדאגות.</p>
+    <div class="c-acts">
+      <button class="c-btn" onclick="go(0)">🔄 מחדש</button>
+      <button class="c-btn" onclick="saveToPhone()">📲 שמירה</button>
+    </div>
+    <div class="footer"><a href="tel:*5486">*5486</a> · Israel Trauma Coalition</div>
+  </div></div>
+</div>
+<script>
+var bc=0;
+function go(n){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});document.getElementById('s'+n).classList.add('active');window.scrollTo(0,0);if(n===1)startBreath();if(n===6){var g=document.getElementById('goalInput').value;document.getElementById('goalDisp').textContent=g?'🎯 '+g:'';}}
+function startBreath(){bc=0;var b=document.getElementById('bBtn');b.disabled=true;b.textContent='המתינו...';doCycle()}
+function doCycle(){if(bc>=3){var b=document.getElementById('bBtn');b.disabled=false;b.textContent='◀ מעולה! הלאה';document.getElementById('bCircle').textContent='✓';document.getElementById('bCircle').className='breath';return;}var c=document.getElementById('bCircle');c.className='breath inh';c.textContent='שאפו...';setTimeout(function(){c.className='breath exh';c.textContent='נשפו...';setTimeout(function(){bc++;c.className='breath';if(bc<3){c.textContent='נשימה '+(bc+1);setTimeout(doCycle,500)}else doCycle()},6000)},4000)}
+function saveToPhone(){var g=document.getElementById('goalInput').value||'(לא הוגדרה)';var c='\uFEFF⏱ 60 שניות לפני למידה\nIsrael Trauma Coalition\n\n1. נשימות: שאפו 4, נשפו 6 × 3\n2. מתיחה: ראש, כתפיים, ידיים\n3. לגימת מים\n4. מטרה: '+g+'\n5. סביבה נקייה\n\n"עכשיו אני לומד/ת למשך 25 דקות."\n\n*5486 | israeltraumacoalition.org';if(navigator.share)navigator.share({title:'60 שניות לפני למידה',text:c}).catch(function(){dl(c)});else dl(c)}
+function dl(t){var b=new Blob([t],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='60_שניות.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+</script>
+</body>
+</html>
